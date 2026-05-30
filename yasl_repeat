@@ -24,7 +24,7 @@
 	"":6
 	6:==:6
 	6:? (
-		"param must be an positive number\n":5
+		"param must be an strictly positive number\n":5
 		error_exit
 	)
 
@@ -35,7 +35,7 @@
 		"9":7
 		7:>:7
 		7:? (
-			"param must be an positive number\n":5
+			"param must be an strictly positive number\n":5
 			error_exit
 		)
 
@@ -43,7 +43,7 @@
 		"0":7
 		7:<:7
 		7:? (
-			"param must be an positive number\n":5
+			"param must be an strictly positive number\n":5
 			error_exit
 		)
 		6:!
@@ -63,6 +63,14 @@
 
 	=:5
 	test_int
+
+	=:6
+	6:eval:6
+	6:~~:6
+	6:? (
+		"param must be an strictly positive number\n":5
+		error_exit
+	)
 } test_params
 
 {
@@ -70,12 +78,9 @@
 	// print the str n time without adding \n in between but one a the end
 
 	
-	5:=:6
-	6:?(
-		5:#(
-			5:=:6
-			6:print
-		)
+	5:#(
+		5:=:6
+		6:print
 	)
 	5:!
 	"\n":6
