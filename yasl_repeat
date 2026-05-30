@@ -57,6 +57,19 @@
 	test_int
 } test_params
 
+{
+	// take 2 params: str to repeat, nb of repeat
+	// print the str n time without adding \n in between but one a the end
+
+	5:#(
+		5:=:6
+		6:print
+	)
+	5:!
+	"\n":6
+	6:print
+} print_n_times
+
 
 // MAIN CODE
 
@@ -66,7 +79,12 @@
 test_params
 =:1
 !
-
-
 1:eval:1
-1:print
+
+#:2
+2:#(
+	0:=:5
+	1:=:5
+	print_n_times
+	0:!
+)
