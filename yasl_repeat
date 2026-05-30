@@ -20,6 +20,14 @@
 {
 	// Take a str as param and unpack it to check if it is a positive int else exit with error
 
+	5:=:6
+	"":6
+	6:==:6
+	6:? (
+		"param must be an positive number\n":5
+		error_exit
+	)
+
 	5:][:6
 
 	6:#(
@@ -27,7 +35,7 @@
 		"9":7
 		7:>:7
 		7:? (
-			"param 1 must be an positive number\n":5
+			"param must be an positive number\n":5
 			error_exit
 		)
 
@@ -35,7 +43,7 @@
 		"0":7
 		7:<:7
 		7:? (
-			"param 1 must be an positive number\n":5
+			"param must be an positive number\n":5
 			error_exit
 		)
 		6:!
@@ -61,9 +69,13 @@
 	// take 2 params: str to repeat, nb of repeat
 	// print the str n time without adding \n in between but one a the end
 
-	5:#(
-		5:=:6
-		6:print
+	
+	5:=:6
+	6:?(
+		5:#(
+			5:=:6
+			6:print
+		)
 	)
 	5:!
 	"\n":6

@@ -20,6 +20,14 @@
 {
 	// Take a str as param and unpack it to check if it is a positive int else exit with error
 
+	5:=:6
+	"":6
+	6:==:6
+	6:? (
+		"param must be an positive number\n":5
+		error_exit
+	)
+
 	5:][:6
 
 	6:#(
