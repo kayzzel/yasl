@@ -1,0 +1,96 @@
+#!yasl
+
+// FUNCTIONS
+
+{
+	// Take a str in param and print it with the usage the exit with error code
+
+	"Error: ":6
+	6:print
+
+	5:print
+
+	"usage: ./yasl_fact  <number>\n":6
+	6:print
+
+	1:5
+	5:exit
+} error_exit
+
+{
+	// Take a number and return his square root if it existe
+
+	
+} sqrt
+
+{
+	// Test if there is the right amout of parameters
+
+	0:#:5
+	5:~~:6
+	6:?(
+		"must have at least one pixel\n"
+		error_exit
+	)
+	0:#:5
+	sqrt
+
+} pars_params
+
+{
+	// put the base 64 in the stack 1
+
+	"/+9876543210zyxwvutsrqponmlkjihgfedcbaZYXWVUTSRQPONMLKJIHGFEDCBA":1
+	1:][:1
+	1:!
+} populate_base
+
+{
+	// Take a number in base 64 and return it's corresponding value in base 10
+
+	populate_base
+
+	2:#:6
+	0:8
+	6:#(
+		5:=:6
+		2:=:6
+		6:==:7
+		7:?(
+			8:=:9 
+		)
+		2:!
+		1:8
+		8:+:8
+	)
+	9:#:7
+	7:~~:7
+	7:?(
+		"A number is not in base 64\n":5
+		error_exit
+	)
+	5:#:5 5:%?(5:#!)
+	8:#:8 8:%?(8:#!)
+	9:=:5
+	9:!
+} convert_base
+
+// MAIN CODE
+0:!
+0:!
+
+0:][:1
+1:#(
+	1:=:0
+	1:!
+)
+
+
+0:#:0
+0:#(
+	0:=:5
+	convert_base
+	0:!
+	5:=:2
+)
+
