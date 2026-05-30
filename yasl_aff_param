@@ -1,0 +1,10 @@
+#!yasl
+
+{
+	print
+	"\n"
+	print
+	#
+} aff_param
+
+@aff_param
