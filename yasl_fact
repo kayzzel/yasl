@@ -55,7 +55,7 @@
 
 	#:6
 	1:6
-	6:<:6
+	6:!=:6
 	6:? (
 		"Must have exactly 1 param\n":5
 		error_exit
