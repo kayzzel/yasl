@@ -3,13 +3,25 @@
 // FUNCTIONS
 
 {
+	// Take a str in param and print it with the usage the exit with error code
+
+	"Error: ":6
+	6:print
+
 	5:print
+
+	"usage: ./yasl_repeat  <start_num> <value1> [ <value2> [ ...]]\n":6
+	6:print
+
 	1:5
 	5:exit
 } error_exit
 
 {
+	// Take a str as param and unpack it to check if it is a positive int else exit with error
+
 	5:][:6
+
 	6:#(
 		6:=:7
 		"9":7
@@ -18,6 +30,7 @@
 			"param 1 must be an positive number\n":5
 			error_exit
 		)
+
 		6:=:7
 		"0":7
 		7:<:7
@@ -29,17 +42,31 @@
 	)
 } test_int
 
+{
+	// check if there is at least 2 program params and if the first one is a positive int
+
+	#:6
+	2:6
+	6:<:6
+	6:? (
+		"Must have at least 2 param\n":5
+		error_exit
+	)
+
+	=:5
+	test_int
+} test_params
+
 
 // MAIN CODE
 
 !
 !
 
+test_params
 =:1
-=:5
 !
 
-test_int
 
 1:eval:1
 1:print
