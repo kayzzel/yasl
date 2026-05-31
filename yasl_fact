@@ -94,6 +94,8 @@
 		fact_recursive
 		6:!
 		6:print
+		"\n":0
+		0:print
 	) : (
 		"the factorial will overflow, try with a smaller number\n":5
 		error_exit
