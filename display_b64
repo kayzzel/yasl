@@ -168,6 +168,11 @@
 } convert_oct_base
 
 {
+	"\n":0
+	0:print
+} print_endl
+
+{
 	// take r, g and b values and print it
 	3:#:3
 	3:#(
@@ -200,17 +205,17 @@
 
 {
 	// take an integer and output r, g, and b values
-	// red
-	2:=:3
-	255:3
-	3:&:3
-	// blue
+	// green
 	2:=:3
 	8:3
 	3:>>:3
 	255:3
 	3:&:3
-	// green
+	// blue
+	2:=:3
+	255:3
+	3:&:3
+	// red
 	2:=:3
 	16:3
 	3:>>:3
@@ -219,11 +224,6 @@
 	// return
 	2:!
 } get_rgb
-
-{
-	"\n":0
-	0:print
-} print_endl
 
 {
 	// take a array of integer color values and print the image
@@ -251,9 +251,18 @@
 } display_image
 
 // MAIN CODE
-0:!
-0:!
+0:#:0 0:%?(0:#!)
 
+"":0
+1:0
+0:@(
+	read:0
+	0:=:1
+	0:!
+	0:+:0
+	1:=:0
+	1:!
+)
 
 0:][:1
 1:#(
@@ -283,3 +292,5 @@ pars_params
 	3:=:2
 	3:!
 )
+
+display_image
