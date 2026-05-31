@@ -167,6 +167,89 @@
 	9:!
 } convert_oct_base
 
+{
+	// take r, g and b values and print it
+	3:#:3
+	3:#(
+		"":3
+		3:+:3
+		3:#:3
+		3:^:3
+	)
+	3:#:3
+	3:#(
+		";":3
+		3:#:3
+		3:^:3
+		3:+:3
+	)
+	"\e[48;2":4
+	3:#:3
+	3:#(
+		3:=:4
+		4:+:4
+		3:#:3
+		3:^:3
+	)
+	"m  \e[0m":4
+	4:+:4
+	4:print
+	3:3
+	3:#(3:!)
+} display_pixel
+
+{
+	// take an integer and output r, g, and b values
+	// red
+	2:=:3
+	255:3
+	3:&:3
+	// blue
+	2:=:3
+	8:3
+	3:>>:3
+	255:3
+	3:&:3
+	// green
+	2:=:3
+	16:3
+	3:>>:3
+	255:3
+	3:&:3
+	// return
+	2:!
+} get_rgb
+
+{
+	"\n":0
+	0:print
+} print_endl
+
+{
+	// take a array of integer color values and print the image
+	0:1
+	2:#:2
+	2:=:5
+	sqrt
+	1:5
+	5:-:5
+	2:#(
+		get_rgb
+		display_pixel
+		1:=:1
+		5:=:1
+		1:>=:1
+		1:?(
+			print_endl
+			1:!
+			0:1
+		) : (
+			1:1
+			1:+:1
+		)
+	)
+} display_image
+
 // MAIN CODE
 0:!
 0:!
