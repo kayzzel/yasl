@@ -47,15 +47,48 @@
 {
 	// Test if there is the right amout of parameters
 
-	0:#:5
-	5:~~:6
+	0:#:6
+	4:6
+	6:<:6
 	6:?(
-		"must have at least one pixel\n"
+		"must have at least one pixel (4 digits)\n":5
 		error_exit
 	)
-	0:#:5
-	sqrt
 
+	0:#:5
+	5:=:5
+	4:5
+	5:%:5
+	5:?(
+		"the number of digit must be a multiple of 4\n":5
+		error_exit
+	)
+	4:5
+	5:/:5
+	sqrt
+	5:#:6
+	6:~~:6
+	6:?(
+		"the image must be a square\n":5
+		error_exit
+	)
+
+	"Image recieved, nb pixels : ":6
+	6:print
+	0:#:6
+	4:6
+	6:/:6
+	6:print
+
+	"\n":6
+	6:print
+
+	"Found square : ":6
+	6:print
+	5:print
+
+	"\n":6
+	6:print
 } pars_params
 
 {
@@ -67,38 +100,77 @@
 } populate_base
 
 {
-	// Take a number in base 64 and return it's corresponding value in base 10
+	// Take a digit in base 64 and return it's corresponding value in base 10
 
 	populate_base
 
-	2:#:6
+	1:#:6
 	0:8
 	6:#(
 		5:=:6
-		2:=:6
+		1:=:6
 		6:==:7
 		7:?(
 			8:=:9 
 		)
-		2:!
+		1:!
 		1:8
 		8:+:8
 	)
 	9:#:7
 	7:~~:7
 	7:?(
-		"A number is not in base 64\n":5
+		"A digit is not in base 64\n":5
 		error_exit
 	)
-	5:#:5 5:%?(5:#!)
-	8:#:8 8:%?(8:#!)
+	5:!
 	9:=:5
 	9:!
-} convert_base
+	8:!
+} digit_convert_base
+
+{
+	// Take 4 digit in base 64 and convert it in base 64
+	5:#:6
+	6:#(
+		5:=:6
+		5:!
+	)
+	0:7
+	3:8
+	4:9
+	9:#(
+		6:=:5
+		6:!
+		digit_convert_base
+		5:=:7
+		5:!
+		8:=:8
+		8:=:8
+		8:?(
+			8:#(
+				64:7
+				7:*:7
+			)
+		)
+		7:+:7
+	
+		1:8
+		8:-:8
+	)
+	7:=:5
+	6:#:6 6:%?(6:#!)
+	7:#:7 7:%?(7:#!)
+	8:#:8 8:%?(8:#!)
+	9:#:9 9:%?(9:#!)
+	6:!
+	9:!
+} convert_oct_base
 
 // MAIN CODE
 0:!
 0:!
+
 
 0:][:1
 1:#(
@@ -106,12 +178,26 @@
 	1:!
 )
 
+pars_params
 
 0:#:0
+4:0
+0:/:0
+
 0:#(
-	0:=:5
-	convert_base
-	0:!
-	5:=:2
+	4:2
+	2:#(
+		0:=:5
+		0:!
+	)
+	convert_oct_base
+	5:=:3
+	5:!
 )
 
+3:#:3
+3:#(
+	3:=:2
+	3:!
+)
+print_stack
