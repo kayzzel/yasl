@@ -1,4 +1,0 @@
-Function params -> stack 5
-Function return Value -> stack 5
-stacks for function -> all after 5
-Start funtion with a little doc
