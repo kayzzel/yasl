@@ -18,9 +18,30 @@
 } error_exit
 
 {
-	// Take a number and return his square root if it existe
-
-	
+	// Take a number and return its square root if it exists
+	0:8
+	0:6
+	1:7
+	7:@(
+		6:!
+		1:8
+		8:+:8
+		8:=:6
+		6:=:6
+		6:*:6
+		6:=:7
+		5:=:7
+		7:<:7
+	)
+	6:=:7
+	6:!
+	5:=:7
+	5:!
+	7:==:7
+	7:?(
+		8:=:5
+		8:!
+	) : (8:!)
 } sqrt
 
 {
