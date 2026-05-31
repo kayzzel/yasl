@@ -200,4 +200,3 @@ pars_params
 	3:=:2
 	3:!
 )
-print_stack
